@@ -75,12 +75,6 @@
     /* Soft halo so the navy coat separates from the dark desk. */
     filter:drop-shadow(0 0 18px rgba(240,233,216,.22)) drop-shadow(0 8px 0 rgba(0,0,0,.28));
   }
-  @media (max-width:760px){
-    .masthead{flex-direction:column-reverse;align-items:center;gap:2px;}
-    .masthead-text{width:100%;}
-    /* Kept small so the first case folder still reaches the fold on a phone. */
-    .mascot{width:104px;}
-  }
 
   /* ---------- section label ---------- */
   .label{
@@ -228,6 +222,26 @@
     .folder::after{width:78px;right:14px;}
     .stamp{position:static;display:inline-block;transform:rotate(-3deg);margin-top:16px;}
   }
+
+  /* ---------- phones: title and mascot share one row, so the first case is close to the top ---------- */
+  @media (max-width:760px){
+    .masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;}
+    .masthead-text{display:contents;}
+    .masthead .eyebrow{grid-area:1/1;align-self:end;margin:0 0 8px;font-size:.82rem;letter-spacing:.16em;}
+    .masthead h1{grid-area:2/1;align-self:start;font-size:clamp(3.9rem,20vw,8rem);white-space:nowrap;}
+    .masthead .mascot{grid-area:1/2/3/3;width:clamp(96px,30vw,190px);}
+    .masthead .deck{grid-area:3/1/4/3;margin-top:16px;max-width:60ch;}
+    .rule{margin:24px 0 22px;}
+    .label{font-size:.82rem;letter-spacing:.14em;margin-bottom:24px;}
+    .caseno{font-size:.82rem;letter-spacing:.09em;}
+    .folder{padding-top:22px;}
+    .folder h2{font-size:clamp(2.4rem,11vw,3.4rem);}
+    .folder .go{width:100%;justify-content:center;min-height:52px;}
+    .pending h3{font-size:1.9rem;}
+    .pending p{font-size:1rem;}
+  }
+  a.folder{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+  a.folder:active{transform:translateY(3px);}
 </style>
 </head>
 <body>
